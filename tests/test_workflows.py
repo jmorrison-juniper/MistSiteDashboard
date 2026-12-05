@@ -18,7 +18,7 @@ CODEQL_WORKFLOW = (
     WORKFLOW_DIRECTORY / "codeql.yml"
 )  # Code scanning keys alerts on this path.
 DEVTOOLS_COMMIT = (
-    "da02d4c6a2163d1882f2ad25fce80b8ba38304d1"  # The approved v0.6.2 commit.
+    "00ba0e51abd0d4b1f374205fe6bdbf3fa1e32c54"  # The approved v0.6.5 commit.
 )
 DEVTOOLS_PIN = re.compile(
     r"misthelper-devtools[^\s@]*@([0-9a-f]{40})"
@@ -41,7 +41,7 @@ def test_codeql_workflow_calls_shared_analysis() -> None:
     text = CODEQL_WORKFLOW.read_text(
         encoding="utf-8"
     )  # The contract applies to this file.
-    shared = f"reusable-codeql.yml@{DEVTOOLS_COMMIT} # v0.6.2"  # The approved shared workflow.
+    shared = f"reusable-codeql.yml@{DEVTOOLS_COMMIT} # v0.6.5"  # The approved shared workflow.
     assert shared in text  # A different pin skips the approved analysis.
     assert "languages: '[\"python\"]'" in text  # The repository holds Python code only.
     assert (
